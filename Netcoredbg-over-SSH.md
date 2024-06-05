@@ -15,10 +15,11 @@ We actually *dont* want to set it up as an automatic service. This is because wh
 
 1. Execute the following as admin in powershell
 ```
+# Install OpenSSH
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 # Initialize as admin
 Start-Service sshd
 Stop-Service sshd
-Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 # Confirm the Firewall rule is configured. It should be created automatically by setup. Run the following to verify
 if (!(Get-NetFirewallRule -Name "OpenSSH-Server-In-TCP" -ErrorAction SilentlyContinue | Select-Object Name, Enabled)) {
     Write-Output "Firewall Rule 'OpenSSH-Server-In-TCP' does not exist, creating it..."
