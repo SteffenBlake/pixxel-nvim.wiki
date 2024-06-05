@@ -9,7 +9,7 @@ You already have gone through all the steps such that you have a ssh key generat
 
 ## Setup OpenSSH server on the windows box
 
-**Note the following: Many steps below refer to <username>, it should be your windows username you see under `C:/Users/`**
+**Note the following: Many steps below refer to `<username>`, it should be your windows username you see under `C:/Users/`**
 
 We actually *dont* want to set it up as an automatic service. This is because when run as an automatic service on windows it runs under the System user, which does *not* have access to the Gui. We have to instead create a startup file in an actual logged in users startup folder to fire up their own instance of openssh server under their account.
 
